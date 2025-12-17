@@ -1,0 +1,46 @@
+---
+title: "Guests pipeline"
+description: "How the Brain builds guest candidates and supporting context in a governed, reviewable workflow."
+---
+
+## Inputs
+
+Typical inputs include:
+
+- Topic focus and audience definition
+- Constraints (regions, roles, industries, formats)
+- Inclusion/exclusion criteria
+- Any known candidates and prior decisions to reuse
+- Required approvals (for outreach or publication steps)
+
+## What the Brain does
+
+The Brain produces a structured candidate set using governed retrieval and reasoning:
+
+- Identifies candidate profiles that match the input constraints
+- Compiles brief, evidence-based rationales for why each candidate fits
+- Flags uncertainty and gaps that require verification
+- Produces a shortlist optimized for the user’s goals and constraints
+
+When external data is needed, the Brain uses controlled ingestion and does not treat unverified sources as truth.
+
+## Outputs
+
+Outputs are reusable artifacts, typically including:
+
+- A **candidate list** with structured fields (name, role, relevance, notes)
+- A **shortlist** with ranked recommendations and rationale
+- A **verification checklist** for any uncertain claims
+- Optional: **draft outreach notes** (only as drafts; sending requires approval)
+
+## What becomes memory
+
+With explicit user approval, the Brain may store:
+
+- **Decisions**: inclusion/exclusion rules, ranking criteria, preferred formats
+- **Themes**: recurring topics and preferred guest attributes
+- **Knowledge**: approved candidate facts and constraints that remain stable
+
+The Brain does not automatically persist personal data or unverified claims.
+
+

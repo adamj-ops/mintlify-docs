@@ -1,0 +1,65 @@
+---
+title: "Confidence and trust"
+description: "What high/medium/low confidence mean and how confidence is assigned deterministically."
+---
+
+## Why confidence exists
+
+Confidence communicates how strongly a claim should be relied on and what kind of verification is appropriate.
+
+Confidence is assigned **deterministically** based on:
+
+- the type of evidence available
+- whether the claim was verified
+- whether assumptions materially affect the result
+- whether the claim depends on external information
+
+## Confidence levels
+
+### High confidence
+
+High confidence means the claim is supported by at least one of:
+
+- user-provided facts or constraints in the current context
+- previously approved durable knowledge
+- direct verification through approved mechanisms
+
+High confidence does not mean “impossible to be wrong.” It means the Brain has strong, concrete grounding.
+
+### Medium confidence
+
+Medium confidence means:
+
+- the claim is plausible and consistent with available information, but
+- it depends on one or more unverified assumptions, or
+- the supporting evidence is incomplete
+
+When the Brain assigns medium confidence, it should provide a verification path.
+
+### Low confidence
+
+Low confidence means:
+
+- the claim is speculative, or
+- the available information is weak, conflicting, or missing, or
+- the claim depends on external information that has not been verified
+
+Low confidence claims should be treated as hypotheses.
+
+## How users should interpret confidence
+
+- If confidence is **high**: you can generally use the output as-is, while still applying domain judgment.
+- If confidence is **medium**: use the output as a working draft; validate key assumptions.
+- If confidence is **low**: treat the output as a starting point; request verification or provide additional inputs.
+
+## How to raise confidence
+
+Users can raise confidence by providing:
+
+- the missing facts the Brain is currently assuming
+- approved source material or constraints
+- confirmation of disputed points
+
+The Brain will propose next actions that increase confidence when it matters to the outcome.
+
+

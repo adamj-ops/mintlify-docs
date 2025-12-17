@@ -1,0 +1,52 @@
+---
+title: "Agent model"
+description: "How the Brain uses specialized agents, and what those agents can and cannot do."
+---
+
+## What agents are
+
+An **agent** is a specialized operating mode of the Brain with:
+
+- A defined role (what it is responsible for producing)
+- A response contract (how it must present results)
+- Constraints (what it must not do)
+- Tool permissions and approval requirements (what actions it may request)
+
+Agents exist to increase reliability. Instead of one general-purpose behavior, agents apply **consistent rules** to specific classes of work.
+
+## How routing works (conceptually)
+
+The Brain selects an agent based on a small set of observable factors:
+
+- **User intent**: what outcome the user is asking for (plan, draft, analysis, execution)
+- **Required capabilities**: whether retrieval, memory, or tools are needed
+- **Risk level**: whether the request could cause harm, leak sensitive data, or create irreversible effects
+- **Constraints**: policy boundaries that apply to the request
+
+Routing is designed to produce stable behavior: similar inputs lead to similar handling.
+
+## Why specialization exists
+
+Specialization exists to make the system easier to trust and easier to use:
+
+- **Predictability**: the same kind of task yields the same style of output.
+- **Quality control**: agents enforce role-specific checklists and constraints.
+- **Safety**: high-risk tasks can be forced through stricter approvals and narrower permissions.
+- **Auditability**: tool use and memory interactions can be constrained per agent.
+
+## What agents cannot do
+
+Agents do not bypass safety and control:
+
+- **No hidden access**: agents cannot access private systems or data unless the user explicitly provides access through approved mechanisms.
+- **No autonomous side effects**: agents do not take actions that change external systems without explicit approval.
+- **No policy override**: an agent cannot “decide” to ignore boundaries because the user asked.
+- **No guaranteed correctness**: when information is uncertain, the agent must state assumptions and propose verification steps.
+
+## What users can rely on
+
+- The Brain will choose an agent behavior that matches the task’s risk and requirements.
+- The agent will follow a stable response structure and clearly request any approvals needed.
+- The agent will state what it knows, what it inferred, and what it needs from the user to proceed.
+
+

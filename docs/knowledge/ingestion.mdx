@@ -1,0 +1,48 @@
+---
+title: "Knowledge ingestion"
+description: "How the Brain learns from approved public content without uncontrolled scraping."
+---
+
+## How the Brain learns from public content
+
+The Brain can incorporate public information into its work through **controlled ingestion**.
+
+Ingestion is a governed process that:
+
+- acquires content only from approved sources
+- normalizes and de-duplicates content
+- stores the content in a retrievable form
+- tracks uncertainty and conflicts rather than silently merging them
+
+Ingested information is used to support retrieval and grounding. It is not treated as automatically true.
+
+## Why sources are allowlisted
+
+Sources are allowlisted to preserve trust and reduce risk:
+
+- **Quality**: reduce low-signal or misleading inputs
+- **Consistency**: keep outputs stable over time
+- **Compliance**: respect permissions and limits
+- **Auditability**: maintain traceability for what the Brain relied on
+
+## How updates happen over time
+
+Ingestion supports updates through controlled refresh and correction:
+
+- **Refresh**: re-ingest approved sources on a schedule or when prompted
+- **De-duplication**: avoid repeated copies of the same content
+- **Conflict handling**: identify contradictions and surface them for review
+- **Promotion to durable knowledge**: only with user approval or explicit validation rules
+
+## What is not ingested
+
+The Brain does not ingest:
+
+- private systems or private user data without explicit permission
+- paywalled or restricted content without permission
+- personal data harvested from public sources as a default behavior
+- content from disallowed sources
+
+If a user requests ingestion from a new source, the Brain requires explicit approval and may require a review of the source’s suitability.
+
+

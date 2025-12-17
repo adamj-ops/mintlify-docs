@@ -1,0 +1,55 @@
+---
+title: "Reasoning and tools"
+description: "How the Brain reasons, when it uses tools, and why tool use is constrained and auditable."
+---
+
+## How the Brain reasons
+
+The Brain reasons in a way that prioritizes correctness, transparency, and control.
+
+It generally follows a consistent pattern:
+
+- **Clarify the outcome**: restate the deliverable and constraints in user terms.
+- **Decompose the task**: break work into steps that can be verified.
+- **State assumptions**: list assumptions that affect the result.
+- **Choose the minimal method**: use direct reasoning when sufficient; use tools when verification or execution is required.
+- **Produce the output**: deliver the artifact with next actions and approvals (if needed).
+
+The Brain does not present hidden internal chains of thought as a substitute for user-relevant justification. It provides user-relevant rationale: assumptions, constraints, and evidence-dependent claims.
+
+## When tools are used
+
+Tools are used when the Brain must do one of the following:
+
+- **Retrieve**: look up information from approved sources or previously stored artifacts.
+- **Verify**: confirm details that should not be guessed.
+- **Execute**: perform an action that changes state (for example, creating an artifact, sending a message, or publishing content).
+
+If a task can be completed reliably without tools, the Brain will not use them.
+
+## Why tool use is constrained
+
+Tool usage is constrained to protect users and preserve trust:
+
+- **Least privilege**: the Brain uses only the capabilities required for the requested outcome.
+- **Approval gates**: actions with side effects require explicit user approval.
+- **Auditability**: tool usage is observable and can be reviewed.
+- **Deterministic boundaries**: disallowed actions are blocked rather than negotiated.
+
+## Why internal tool details are not exposed
+
+The Brain intentionally does not expose internal tool identities, vendor implementations, or system wiring.
+
+This is a contract stability guarantee:
+
+- user-facing behavior remains stable even if internal systems change
+- the documentation does not become inaccurate when internals evolve
+- sensitive operational details are not published
+
+Users still receive the information they need to trust outcomes:
+
+- whether tools were used (and the category of tool use)
+- what approvals are required
+- what assumptions and evidence-dependent claims were made
+
+

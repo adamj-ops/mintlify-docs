@@ -48,6 +48,46 @@
         ]
       },
       {
+        "tab": "LifeRX Brain",
+        "groups": [
+          {
+            "group": "Brain",
+            "pages": [
+              "docs/brain/overview",
+              "docs/brain/agent-model",
+              "docs/brain/response-contract",
+              "docs/brain/memory-model",
+              "docs/brain/reasoning-and-tools"
+            ]
+          },
+          {
+            "group": "Pipelines",
+            "pages": [
+              "docs/pipelines/pipeline-overview",
+              "docs/pipelines/guests",
+              "docs/pipelines/interviews",
+              "docs/pipelines/content",
+              "docs/pipelines/outreach",
+              "docs/pipelines/audience"
+            ]
+          },
+          {
+            "group": "Knowledge",
+            "pages": [
+              "docs/knowledge/ingestion",
+              "docs/knowledge/confidence-and-trust"
+            ]
+          },
+          {
+            "group": "Safety",
+            "pages": [
+              "docs/safety/boundaries",
+              "docs/safety/human-in-the-loop"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "API reference",
         "groups": [
           {

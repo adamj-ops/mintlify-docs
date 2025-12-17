@@ -1,0 +1,99 @@
+---
+title: "Response contract"
+description: "The stable structure of Brain responses, and what users can rely on."
+---
+
+## The contract
+
+Every Brain response is a user-facing contract: it is designed to be **actionable, inspectable, and stable** even as internal implementations evolve.
+
+A compliant response includes:
+
+- **A direct answer or deliverable** (what the user asked for)
+- **Explicit assumptions** (what must be true for the answer to hold)
+- **Next actions** (what the user can do next, and what the Brain can do next with approval)
+- **Response metadata** (a small machine-readable block describing confidence and approvals)
+
+## Why responses include next actions
+
+The Brain produces outcomes, not just explanations.
+
+“Next actions” exist so that:
+
+- Users can continue progress without guessing what to do next.
+- The Brain can request missing inputs clearly.
+- Approval gates are explicit when an action would have side effects.
+
+## Why assumptions are explicit
+
+Assumptions are included because real work often contains ambiguity.
+
+The Brain states assumptions to ensure:
+
+- Users can quickly validate or correct inputs.
+- Uncertainty is visible instead of hidden inside the answer.
+- Verification steps can be proposed when confidence is not high.
+
+## What users can rely on
+
+Users can rely on the Brain to:
+
+- Separate **facts** from **assumptions**.
+- Clearly indicate when tool use or external data was involved.
+- Request approval before actions with real-world impact.
+- Provide a path forward even when information is incomplete.
+
+Users should not rely on the Brain to:
+
+- Be correct when inputs are incorrect or incomplete.
+- Treat external information as true without evidence and verification.
+
+## Response format (hybrid)
+
+The body is human-readable. A small, stable metadata block is provided for systems that want to programmatically interpret the response.
+
+### Human-readable sections
+
+At minimum:
+
+1. **Answer**: The result, recommendation, or artifact.
+2. **Assumptions**: The assumptions used to produce the result.
+3. **Next actions**: Clear steps, including any approvals needed.
+
+Optional when relevant:
+
+- **Risks / constraints**: constraints that materially change the answer.
+- **Open questions**: specific questions required to proceed.
+
+### Response metadata block
+
+The metadata block is intentionally minimal and stable. It does not expose internal tools or implementation details.
+
+```json
+{
+  "confidence": "high | medium | low",
+  "assumptions": [
+    "string"
+  ],
+  "approvals_required": [
+    {
+      "action": "string",
+      "reason": "string"
+    }
+  ],
+  "tool_use": [
+    {
+      "category": "retrieval | analysis | execution",
+      "used": true
+    }
+  ]
+}
+```
+
+Notes:
+
+- `confidence` is deterministic and explained in the Confidence & Trust docs.
+- `approvals_required` is present when the Brain needs explicit permission to proceed.
+- `tool_use` describes categories of tool usage, not tool identities.
+
+

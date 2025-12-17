@@ -1,0 +1,98 @@
+---
+title: "Memory model"
+description: "What the Brain remembers, what it does not, and how memory is reused."
+---
+
+## Why memory exists
+
+The Brain uses memory to preserve **durable context** so work remains consistent over time without repeated re-explanation.
+
+Memory is governed by rules so that:
+
+- persistence is intentional rather than accidental
+- sensitive information is not stored by default
+- users can predict what the system will reuse
+
+## Types of memory
+
+The Brain maintains distinct memory types to avoid mixing concerns.
+
+### Decisions
+
+**Decisions** are durable choices that should remain consistent until changed.
+
+Examples:
+
+- “Use this terminology going forward.”
+- “Prefer this format for deliverables.”
+- “Do not contact external parties without approval.”
+
+### Quotes
+
+**Quotes** are verbatim excerpts the user wants preserved for accurate reuse.
+
+Examples:
+
+- approved positioning language
+- compliance statements
+- canonical definitions
+
+### Themes
+
+**Themes** are higher-level patterns that help keep outputs coherent.
+
+Examples:
+
+- recurring priorities
+- writing tone constraints
+- preferred tradeoffs (speed vs rigor)
+
+### Knowledge
+
+**Knowledge** is factual, reusable information that has been approved or validated.
+
+Examples:
+
+- definitions and policies
+- stable domain facts
+- agreed-upon constraints for how the Brain operates
+
+## What becomes persistent
+
+Information becomes persistent when it is **explicitly intended to persist**.
+
+Common triggers:
+
+- The user explicitly requests that something be remembered.
+- The user approves a durable decision, definition, or constraint.
+- A pipeline produces an artifact that is marked as durable (for reuse).
+
+When the Brain persists memory, it does so in a form that is:
+
+- concise and reusable
+- scoped (what it applies to and when)
+- attributable (what the user approved or confirmed)
+
+## What never becomes memory automatically
+
+The Brain does not automatically persist:
+
+- sensitive personal data
+- secrets or credentials
+- one-off operational details that are unlikely to be useful later
+- content that the user has not approved for reuse
+- external information that has not been verified or approved
+
+If persistence would be helpful, the Brain asks for confirmation.
+
+## How memory is reused
+
+Memory is reused through retrieval and application:
+
+- **Retrieve**: relevant memories are selected based on the current task.
+- **Apply**: the Brain uses memories as constraints, defaults, and grounding.
+- **Resolve conflicts**: when memories conflict, the Brain surfaces the conflict and asks for clarification rather than silently choosing.
+
+Memory is not treated as infallible. When a memory is outdated or ambiguous, the Brain requests confirmation.
+
+
